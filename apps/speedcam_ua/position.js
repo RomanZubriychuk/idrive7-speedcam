@@ -48,6 +48,8 @@ function num(v) {
  * "current", "vehicle", "car", "ego" or "ccp" are preferred over others (a reply may also hold a destination).
  */
 function findPair(v) {
+    // some units hand the value over as JSON text
+    if (typeof v === 'string' && /^\s*[{[]/.test(v)) { try { v = JSON.parse(v); } catch (e) { return null; } }
     const found = [];
     (function walk(x, path, depth) {
         if (depth > 8 || !x || typeof x !== 'object' || found.length > 20) return;
@@ -58,6 +60,12 @@ function findPair(v) {
             const lat = num(x[lk[0]]), lon = num(x[ok[0]]);
             if (lat !== null && lon !== null) found.push({ lat, lon, path: path || '.' });
         }
+        // a coordinate as a pair of numbers: { coordinate: [lat, lon] } / { position: [lat, lon, alt] }
+        keys.forEach((k) => {
+            const a = x[k];
+            if (Array.isArray(a) && a.length >= 2 && a.length <= 3 && /coord|position|location|wgs|geo|point/i.test(k)
+                && num(a[0]) !== null && num(a[1]) !== null) found.push({ lat: num(a[0]), lon: num(a[1]), path: (path ? path + '.' : '') + k + '[]' });
+        });
         keys.forEach((k) => { if (x[k] && typeof x[k] === 'object') walk(x[k], path ? path + '.' + k : k, depth + 1); });
     })(v, '', 0);
     if (!found.length) return null;
@@ -97,7 +105,8 @@ class PositionSource extends EventEmitter {
         super();
         this.signals = signals;
         this.log = log;
-        this.cands = (candidates || []).map((c) => Object.assign({ count: 0, misses: 0, last: null, scale: null, error: null, shapeLogged: false, available: false }, c));
+        this.cands = (candidates || []).map((c) => Object.assign({ count: 0, misses: 0, zero: 0, last: null, scale: null, error: null, shapeLogged: false,
+            available: false, shape: '' }, c));
         this.best = null;
     }
 
@@ -126,7 +135,9 @@ class PositionSource extends EventEmitter {
             const pair = findPair(v);
             if (!pair) {
                 c.misses++;
-                if (!c.shapeLogged) { c.shapeLogged = true; this.log.info('position: ' + c.name + ' sent no lat/lon pair; its keys: ' + shape(v).slice(0, 600)); }
+                // the keys (never the values) go to the diagnostics page and the log: what this unit sends instead
+                c.shape = typeof v === 'object' && v !== null ? shape(v) : typeof v + (typeof v === 'string' ? '(' + v.length + ')' : '');
+                if (!c.shapeLogged) { c.shapeLogged = true; this.log.info('position: ' + c.name + ' sent no lat/lon pair; its keys: ' + c.shape.slice(0, 600)); }
                 return;
             }
             let s = c.scale;
@@ -134,7 +145,12 @@ class PositionSource extends EventEmitter {
             const fits = s && Math.abs(pair.lat * s.k) <= 90 && Math.abs(pair.lon * s.k) <= 180 && (!s.ua || this._inUA(pair.lat * s.k, pair.lon * s.k));
             if (!fits) {
                 s = scaleOf(pair.lat, pair.lon);
-                if (!s) { c.misses++; return; }
+                if (!s) {
+                    c.misses++;
+                    if (pair.lat === 0 && pair.lon === 0) c.zero++;
+                    c.shape = pair.path + (pair.lat === 0 && pair.lon === 0 ? ' = 0, 0' : ': ' + (Math.abs(pair.lat) > 1e9 || Math.abs(pair.lon) > 1e9 ? 'huge' : 'out of range'));
+                    return;
+                }
                 if (!c.scale || c.scale.name !== s.name) this.log.info('position: ' + c.name + ' at ' + pair.path + ' in ' + s.name + (s.ua ? '' : ' (outside Ukraine)'));
                 c.scale = s;
             }
@@ -175,7 +191,7 @@ class PositionSource extends EventEmitter {
             name: c.iface.split('.').slice(-2).join('.') + '.' + c.name,
             count: c.count, misses: c.misses, error: c.error,
             age: c.last ? Math.round((now - c.last.t) / 1000) : null,
-            scale: c.scale ? c.scale.name : null, inUse: this.best === c,
+            scale: c.scale ? c.scale.name : null, inUse: this.best === c, zero: c.zero, shape: c.shape, kind: c.kind,
         }));
     }
 }

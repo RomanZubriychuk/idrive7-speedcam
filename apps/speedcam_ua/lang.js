@@ -61,6 +61,8 @@ const T = {
     min_ago: ['{n} хв тому', '{n} min ago', 'vor {n} min', '{n} min temu', 'il y a {n} min', '{n} min fa', 'hace {n} min', 'před {n} min'],
     fixes: ['{n} фіксів, {scale}, {age}', '{n} fixes, {scale}, {age}', '{n} Fixe, {scale}, {age}', '{n} pozycji, {scale}, {age}', '{n} positions, {scale}, {age}', '{n} fix, {scale}, {age}', '{n} posiciones, {scale}, {age}', '{n} poloh, {scale}, {age}'],
     no_coords: ['{n} значень без координат', '{n} values without coordinates', '{n} Werte ohne Koordinaten', '{n} wartości bez współrzędnych', '{n} valeurs sans coordonnées', '{n} valori senza coordinate', '{n} valores sin coordenadas', '{n} hodnot bez souřadnic'],
+    zero_coords: ['{n} разів 0, 0 (немає GPS-фіксу?)', '{n} times 0, 0 (no GPS fix?)', '{n}-mal 0, 0 (kein GPS-Fix?)', '{n} razy 0, 0 (brak fixu GPS?)', '{n} fois 0, 0 (pas de fix GPS ?)',
+        '{n} volte 0, 0 (nessun fix GPS?)', '{n} veces 0, 0 (¿sin fix GPS?)', '{n}× 0, 0 (bez GPS fixu?)'],
     nothing_yet: ['ще нічого', 'nothing yet', 'noch nichts', 'jeszcze nic', 'rien encore', 'ancora niente', 'nada aún', 'zatím nic'],
     error: ['помилка: {e}', 'error: {e}', 'Fehler: {e}', 'błąd: {e}', 'erreur : {e}', 'errore: {e}', 'error: {e}', 'chyba: {e}'],
     chime_sent: ['сигнал надіслано', 'chime sent', 'Ton gesendet', 'sygnał wysłany', 'signal envoyé', 'segnale inviato', 'señal enviada', 'signál odeslán'],
@@ -72,7 +74,8 @@ const T = {
     audio_none: ['немає відповіді: {e}', 'no answer: {e}', 'keine Antwort: {e}', 'brak odpowiedzi: {e}', 'pas de réponse : {e}', 'nessuna risposta: {e}', 'sin respuesta: {e}', 'bez odpovědi: {e}'],
     audio_count: ['{s} джерел, {k} виходів', '{s} sources, {k} sinks', '{s} Quellen, {k} Ausgänge', '{s} źródeł, {k} wyjść', '{s} sources, {k} sorties', '{s} sorgenti, {k} uscite', '{s} fuentes, {k} salidas', '{s} zdrojů, {k} výstupů'],
     // the diagnostics page
-    diag: ['ДІАГНОСТИКА ЗВУКУ', 'SOUND DIAGNOSTICS', 'TON-DIAGNOSE', 'DIAGNOSTYKA DŹWIĘKU', 'DIAGNOSTIC DU SON', 'DIAGNOSTICA AUDIO', 'DIAGNÓSTICO DE SONIDO', 'DIAGNOSTIKA ZVUKU'],
+    diag: ['ДІАГНОСТИКА: ЗВУК І GPS', 'DIAGNOSTICS: SOUND AND GPS', 'DIAGNOSE: TON UND GPS', 'DIAGNOSTYKA: DŹWIĘK I GPS', 'DIAGNOSTIC : SON ET GPS', 'DIAGNOSTICA: AUDIO E GPS',
+        'DIAGNÓSTICO: SONIDO Y GPS', 'DIAGNOSTIKA: ZVUK A GPS'],
     diag_hint: ['жовтим: можуть підійти для сигналу · ще раз «Діагностика» — назад', 'yellow: may carry a chime · "Diagnostics" again: back', 'gelb: für einen Ton geeignet · „Diagnose“ erneut: zurück', 'żółte: mogą nieść sygnał · ponownie „Diagnostyka”: wstecz', 'en jaune : pour un signal · « Diagnostic » à nouveau : retour', 'in giallo: adatte a un segnale · «Diagnostica» di nuovo: indietro', 'en amarillo: aptas para una señal · «Diagnóstico» otra vez: volver', 'žlutě: vhodné pro signál · znovu „Diagnostika“: zpět'],
     sinks: ['ВИХОДИ', 'SINKS', 'AUSGÄNGE', 'WYJŚCIA', 'SORTIES', 'USCITE', 'SALIDAS', 'VÝSTUPY'],
     sources: ['ДЖЕРЕЛА', 'SOURCES', 'QUELLEN', 'ŹRÓDŁA', 'SOURCES', 'SORGENTI', 'FUENTES', 'ZDROJE'],

@@ -205,7 +205,7 @@ function fmtAge(s, tr) { return s === null ? '–' : s < 2 ? tr('now') : s < 120
 function packName(m, tr) { return !m ? '' : m.group === 'eu' ? m.name : m.group === 'us' ? m.en : tr('group_ua'); }
 
 /** The diagnostics page: every source and sink of the audio manager, likely chime carriers in yellow, the last chime. */
-function audioPage(st, L, c, tr) {
+function audioPage(st, L, c, tr, pos) {
     const au = st.audio || {};
     L(tr('diag'), 40, 50, 36);
     L(tr('diag_hint'), 520, 48, 22, c.dim);
@@ -214,13 +214,13 @@ function audioPage(st, L, c, tr) {
     const sinks = (au.sinks || []).map((s) => s.id + ' ' + s.name).join(' · ');
     L(tr('sinks') + ' (' + (au.sinks || []).length + ')', 40, 92, 20, c.dim);
     L(sinks.slice(0, 120), 220, 92, 20);
-    const src = au.sources || [], ROWS = 16, COLW = 390;
+    const src = au.sources || [], ROWS = 10, COLW = 390;
     L(tr('sources') + ' (' + src.length + ')', 40, 124, 20, c.dim);
     src.slice(0, ROWS * 4).forEach((s, i) => {
         const x = 40 + Math.floor(i / ROWS) * COLW, y = 146 + (i % ROWS) * 20;
         L(s.id + ' ' + String(s.name).slice(0, 26) + (s.cls !== undefined ? ' ·' + s.cls : ''), x, y, 18, sound.CANDIDATE.test(s.name) ? c.warn : '#ffffff');
     });
-    if (src.length > ROWS * 4) L(tr('more_in_log', { n: src.length - ROWS * 4 }), 40 + 3 * COLW, 146 + ROWS * 20, 18, c.dim);
+    if (src.length > ROWS * 4) L(tr('more_in_log', { n: src.length - ROWS * 4 }), 40 + 3 * COLW, 124, 18, c.dim);
     const yy = 146 + ROWS * 20 + 4, ch = st.chime && st.chime.last;
     L(tr('sound_test'), 40, yy, 20, c.dim);
     if (!ch) L(tr('sound_test_none'), 220, yy, 20);
@@ -229,6 +229,17 @@ function audioPage(st, L, c, tr) {
         L(ch.steps.join(' · ').slice(0, 150), 220, yy + 24, 18);
     }
     if (st.mpMissing) L(tr('unit_lacks', { x: st.mpMissing.slice(0, 60) }), 900, yy, 18, c.bad);
+    // every GPS candidate: what it sent (keys only, never the coordinates)
+    const ps = pos ? pos.status() : [], gy = yy + 54;
+    L(tr('gps_sources') + ' (' + ps.length + ')', 40, gy, 20, c.dim);
+    ps.slice(0, 6).forEach((p, i) => {
+        const x = 40 + (i % 2) * 600, y = gy + 22 + Math.floor(i / 2) * 22;
+        const what = p.error ? tr('error', { e: p.error.slice(0, 30) }) : p.count ? tr('fixes', { n: p.count, scale: p.scale || '?', age: '' }).replace(/[\s,·–-]+$/, '')
+            : p.misses ? (p.zero === p.misses ? tr('zero_coords', { n: p.misses }) : tr('no_coords', { n: p.misses })) : tr('nothing_yet');
+        L(((p.inUse ? '> ' : '') + p.name.split('.').slice(1).join('.')).slice(0, 40) + ' · ' + what, x, y, 18, p.inUse ? c.ok : p.count ? '#ffffff' : p.error ? c.bad : c.dim);
+    });
+    const odd = ps.filter((p) => p.shape && !p.count)[0];
+    if (odd) L((odd.name.split('.').slice(-1)[0] + ': ' + odd.shape).slice(0, 135), 40, gy + 22 + 3 * 22, 18, c.warn);
 }
 
 /** The "Camera databases" screen: the active packs, automatic, the update, the groups and the packs of one group. */
@@ -337,7 +348,7 @@ mgu.run({
             const t = ctx.theme(), cv = ctx.canvas(W, H).clear(t.bg);
             const L = (s, x, y, size, c) => cv.text(String(s), x, y, size, c || '#ffffff', { literal: true });
             const dim = '#8a93a0', ok = '#2fd27a', warn = '#ffb31a', bad = '#ff4040';
-            if (st.page === 'audio') { audioPage(st, L, { dim, ok, warn, bad }, tr); await ui.image('MAIN_GFX', cv); return; }
+            if (st.page === 'audio') { audioPage(st, L, { dim, ok, warn, bad }, tr, core.pos); await ui.image('MAIN_GFX', cv); return; }
             const unitsFor = (cam) => (settings.get('units') === 'kmh' || settings.get('units') === 'mph' ? settings.get('units') : cam && cam.units === 'mph' ? 'mph' : 'kmh');
             const dist = (d, u) => { const f = badge.fmtDist(d, u, tr); return f.v + ' ' + f.u; };
             L('SpeedCam', 40, 56, 44);
@@ -395,7 +406,7 @@ mgu.run({
                 const col = c.inUse ? ok : c.count ? '#ffffff' : c.error ? bad : dim;
                 L((c.inUse ? '> ' : '  ') + c.name, 40, yy, 22, col);
                 L(c.error ? tr('error', { e: c.error.slice(0, 50) }) : c.count ? tr('fixes', { n: c.count, scale: c.scale || '?', age: fmtAge(c.age, tr) })
-                    : c.misses ? tr('no_coords', { n: c.misses }) : tr('nothing_yet'), 900, yy, 22, col);
+                    : c.misses ? (c.zero === c.misses ? tr('zero_coords', { n: c.misses }) : tr('no_coords', { n: c.misses })) + ' → ' + tr('btn_audio') : tr('nothing_yet'), 900, yy, 22, col);
             });
             const au = st.audio || {};
             const ch = st.chime && st.chime.last;

@@ -172,6 +172,18 @@ ok(redAt(camOn, 60, 72 - 50) && lit(camOn, 40, 55, 80, 90) > 300 && lit(camOff, 
 ok(lit(camOn, 140, 100, 296, 150) === 0 && lit(camOn, 140, 40, 296, 96) > 300, 'HUD camera style: the distance and nothing under it (no speed)');
 ok(lit(badge.draw(hudA, 'cluster', { style: 'camera' }), 0, 0, 440, 168) > 0, 'the camera style is the HUD\'s only: the cluster draws as before');
 
+// position: other shapes a unit may send, and what the page is told when nothing fits
+const P = require(path.join(A, 'position'));
+ok(P.findPair('{"currentLocation":{"latitude":49.84,"longitude":24.03}}').lat === 49.84, 'position: a value sent as JSON text');
+ok(P.findPair({ location: { coordinate: [49.84, 24.03, 300] } }).lon === 24.03 && P.findPair({ heading: [1, 2] }) === null, 'position: a coordinate as [lat, lon]');
+const psrc = new P.PositionSource(null, quietLog, [{ iface: 'a.b.Positioning', inst: '1', name: 'currentLocation', kind: 'field' }]);
+psrc._value(psrc.cands[0], { pos: { x: 1, y: 2 } });
+psrc._value(psrc.cands[0], { latitude: 0, longitude: 0 });
+const pst = psrc.status()[0];
+ok(pst.misses === 2 && pst.zero === 1 && /= 0, 0/.test(pst.shape), 'position: misses counted, 0,0 told apart, the keys kept for the page (' + pst.shape + ')');
+psrc._value(psrc.cands[0], { pos: { x: 1, y: 2 } });
+ok(psrc.status()[0].shape === 'pos.x:number pos.y:number', 'position: the shape is keys only, never values');
+
 // the car's own limit (car_limit.js)
 const { CarLimit, findLimit } = require(path.join(A, 'car_limit'));
 ok(findLimit(50).v === 50 && findLimit(0) === null && findLimit(255) === null && findLimit(53) === null, 'car limit: a plain number');

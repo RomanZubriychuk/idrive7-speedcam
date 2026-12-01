@@ -3,6 +3,11 @@
 A short note on every version. The app's page in the MGU Store shows the same for the current version.
 [Українська](CHANGELOG.md)
 
+## 0.6.2 (2026-12-01)
+- "Diagnostics" lists every GPS source (up to 6) and what each sends: field names only, never coordinates; 0, 0 (no
+  GPS fix) is told apart. For cars where "waiting for the navigation" does not go away.
+- The position is also read when it comes as JSON text or as a `[lat, lon]` pair.
+
 ## 0.6.1 (2026-11-26)
 - "HUD style" → "Camera and distance only": the projection shows a blinking camera in a red ring and the distance,
   without the speed and the limit sign (BMW's panel shows them). Over the limit the distance turns amber / red. The
