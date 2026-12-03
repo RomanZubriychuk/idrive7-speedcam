@@ -1,13 +1,13 @@
 {
  "months": {
-  "2026-11": 0
+  "2026-12": 0
  },
  "releases": [
   {
    "downloads": 0,
-   "published": "2026-11-22",
-   "tag": "packs-2026-11-22"
+   "published": "2026-12-03",
+   "tag": "packs-2026-12-03"
   }
  ],
- "updated": "2026-11-22"
+ "updated": "2026-12-03"
 }
