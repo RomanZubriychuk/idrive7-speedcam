@@ -1,0 +1,565 @@
+{
+  "id": "speedcam",
+  "title": "SpeedCam",
+  "description": "Offline speed camera warnings on the HUD, the instrument cluster and inside the Waze / Google map: Europe and the USA (OpenStreetMap), Ukraine (the police's official list), 8 languages, database updates every two weeks.\n\nWhat's new in 0.9.6:\n• no more lost warnings, new pictures, working updates\n• no country is switched on by default: the one you are in comes in by itself\n• the log shows how long the head unit stays awake and every database check\n• database updates: no hanging on a weak connection, a failed country is tried again, less data\n• average speed sections: your average, the way left and the speed to hold\n• road limits for cameras in most of Europe; France: the official camera list\n• entering a country: its usual limits for 12 s\n• fewer false warnings from crossing roads\n• English by default, or the BMW's own language\n• database updates in the car now work (the app asks the Store for internet)",
+  "texts": {
+    "uk": {
+      "description": "Офлайн-попередження про камери швидкості на HUD, приладці та в мапі Waze / Google: Європа та США (OpenStreetMap), Україна (офіційний список поліції), 8 мов, оновлення баз раз на два тижні.\n\nНове у 0.9.6:\n• попередження не губляться, нові картинки, оновлення працюють\n• жодна країна не ввімкнена наперед: база країни, де ти, вмикається сама\n• журнал показує, скільки головний пристрій не спить, і кожну перевірку баз\n• оновлення баз: не зависає на слабкому зв'язку, країну з помилкою завантажить знову, менше трафіку\n• ділянки середньої швидкості: ваша середня, скільки лишилось і яку швидкість тримати\n• ліміти доріг для камер майже всієї Європи; Франція: офіційний список камер\n• в'їзд у країну: її звичайні ліміти, 12 с\n• менше зайвих попереджень від камер на поперечних дорогах\n• англійська за замовчуванням або мова BMW\n• оновлення баз у машині тепер працює (додаток просить у Store інтернет)"
+    },
+    "de": {
+      "description": "Offline-Blitzerwarnungen im HUD, im Kombiinstrument und in der Waze- / Google-Karte: Europa und USA (OpenStreetMap), Ukraine (offizielle Polizeiliste), 8 Sprachen, Datenbank-Updates alle zwei Wochen.\n\nNeu in 0.9.6:\n• keine verlorenen Warnungen, neue Bilder, Updates gehen\n• kein Land ist voreingestellt: das, in dem du bist, kommt von selbst dazu\n• das Protokoll zeigt, wie lange die Headunit wach bleibt, und jede Datenbankprüfung\n• Datenbank-Updates: kein Hängen bei schwacher Verbindung, neuer Versuch nach Fehlern, weniger Daten\n• Abschnittskontrollen: dein Schnitt, die Reststrecke und das zu haltende Tempo\n• Straßenlimits für Blitzer in fast ganz Europa; Frankreich: amtliche Liste\n• Einreise: übliche Limits des Landes, 12 s\n• weniger Fehlwarnungen von Querstraßen\n• Englisch als Standard oder die Sprache des BMW\n• Datenbank-Updates im Auto funktionieren (die App bittet den Store um Internet)"
+    },
+    "pl": {
+      "description": "Ostrzeżenia offline o fotoradarach na HUD, zegarach i w mapie Waze / Google: Europa i USA (OpenStreetMap), Ukraina (oficjalna lista policji), 8 języków, aktualizacja baz co dwa tygodnie.\n\nNowości w 0.9.6:\n• bez zgubionych ostrzeżeń, nowe obrazy, działa aktualizacja\n• żaden kraj nie jest włączony z góry: ten, w którym jesteś, włącza się sam\n• dziennik pokazuje, jak długo jednostka nie śpi, i każde sprawdzenie baz\n• aktualizacja baz: nie zawiesza się przy słabym łączu, ponawia po błędzie, mniej danych\n• odcinkowy pomiar prędkości: twoja średnia, ile zostało i jaką prędkość trzymać\n• limity dróg dla fotoradarów w większości Europy; Francja: oficjalna lista\n• wjazd do kraju: zwykłe limity przez 12 s\n• mniej fałszywych ostrzeżeń z dróg poprzecznych\n• domyślnie angielski albo język BMW\n• aktualizacja baz w aucie działa (aplikacja prosi Store o internet)"
+    },
+    "fr": {
+      "description": "Alertes radars hors ligne au HUD, au combiné et dans la carte Waze / Google : Europe et États-Unis (OpenStreetMap), Ukraine (liste officielle de la police), 8 langues, bases mises à jour toutes les 2 semaines.\n\nNouveautés de la 0.9.6 :\n• alertes plus perdues, nouveaux visuels, mises à jour\n• aucun pays n'est activé d'avance : celui où vous êtes s'active tout seul\n• le journal montre combien de temps l'unité reste éveillée et chaque vérification des bases\n• mise à jour des bases : plus de blocage si la connexion est faible, nouvel essai après un échec, moins de données\n• radars tronçons (hors France) : votre moyenne, la distance restante, la vitesse à tenir\n• limites des routes dans presque toute l'Europe ; France : liste officielle\n• entrée dans un pays : ses limites usuelles, 12 s\n• moins de fausses alertes des routes transversales\n• anglais par défaut, ou la langue de la BMW\n• la mise à jour des bases fonctionne en voiture (l'application demande internet au Store)"
+    },
+    "it": {
+      "description": "Avvisi autovelox offline sull'HUD, sul quadro e nella mappa Waze / Google: Europa e USA (OpenStreetMap), Ucraina (elenco ufficiale della polizia), 8 lingue, database aggiornati ogni due settimane.\n\nNovità della 0.9.6:\n• nessun avviso perso, nuova grafica, aggiornamenti ok\n• nessun Paese è attivo in partenza: quello in cui sei si attiva da solo\n• il registro mostra per quanto l'unità resta attiva e ogni controllo dei database\n• aggiornamento dei database: non si blocca con rete debole, riprova dopo un errore, meno dati\n• tratti a velocità media: la tua media, la distanza che resta e la velocità da tenere\n• limiti delle strade in quasi tutta Europa; Francia: elenco ufficiale\n• ingresso in un Paese: i limiti abituali, 12 s\n• meno falsi avvisi dalle strade che incrociano\n• inglese predefinito, o la lingua della BMW\n• l'aggiornamento dei database in auto funziona (l'app chiede internet allo Store)"
+    },
+    "es": {
+      "description": "Avisos de radares sin conexión en el HUD, el cuadro y dentro del mapa de Waze / Google: Europa y EE. UU. (OpenStreetMap), Ucrania (lista oficial de la policía), 8 idiomas, bases actualizadas cada dos semanas.\n\nNovedades de la 0.9.6:\n• sin avisos perdidos, nuevas imágenes, actualización ok\n• ningún país viene activado: el país en el que estás se activa solo\n• el registro muestra cuánto tiempo sigue despierta la unidad y cada comprobación de las bases\n• actualización de las bases: no se bloquea con mala conexión, reintenta tras un error, menos datos\n• radares de tramo: tu media, lo que queda y la velocidad que mantener\n• límites de las vías en casi toda Europa; Francia: lista oficial\n• al entrar en un país: sus límites habituales, 12 s\n• menos avisos falsos de vías que cruzan\n• inglés por defecto, o el idioma del BMW\n• la actualización de las bases en el coche funciona (la app pide internet a la Store)"
+    },
+    "cs": {
+      "description": "Offline varování před radary na HUD, přístrojích a v mapě Waze / Google: Evropa a USA (OpenStreetMap), Ukrajina (oficiální seznam policie), 8 jazyků, aktualizace databází každé dva týdny.\n\nNovinky ve 0.9.6:\n• žádná ztracená varování, nové obrázky, aktualizace jdou\n• žádná země není předem zapnutá: ta, kde jste, se zapne sama\n• protokol ukazuje, jak dlouho jednotka nespí, a každou kontrolu databází\n• aktualizace databází: nezasekne se při slabém připojení, po chybě to zkusí znovu, méně dat\n• úsekové měření: váš průměr, zbývající vzdálenost a rychlost, kterou držet\n• limity silnic pro radary ve většině Evropy; Francie: oficiální seznam\n• vjezd do země: její obvyklé limity, 12 s\n• méně falešných varování z křížících silnic\n• výchozí angličtina, nebo jazyk BMW\n• aktualizace databází v autě funguje (aplikace žádá Store o internet)"
+    }
+  },
+  "version": "0.9.6",
+  "internet": true,
+  "vendor": "custom",
+  "loggingId": "OASC",
+  "iconGlyph": "CAM",
+  "autostart": true,
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "cluster-render": "0.5.1"
+  },
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    },
+    "de.bmw.infotainment.hmi.hmicontext.HMIContext": {
+      "_optional": "мова інтерфейсу BMW",
+      "_instances": "HMI_CID",
+      "currentDisplayLanguage": "rs"
+    },
+    "org.genivi.am.commandinterface.CommandControl": {
+      "_optional": "звук попередження і розвідка аудіосистеми",
+      "_instances": "1",
+      "_methods": [
+        "getListMainSources",
+        "getListMainSinks",
+        "getListMainConnections",
+        "connect",
+        "disconnect"
+      ]
+    },
+    "de.bmw.infotainment.entertainment.mediaplayer.MediaPlayer": {
+      "_optional": "звук попередження: медіаплеєр BMW для застосунків",
+      "_instances": [
+        "OapGenericOverlay",
+        "OapGenericInterrupt",
+        "OapGenericMedia"
+      ],
+      "playerState": "r",
+      "_methods": [
+        "playFile"
+      ]
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "SpeedCam",
+      "buttons": [
+        [
+          "BTN_TEST",
+          "Тест"
+        ],
+        [
+          "BTN_DB",
+          "Бази"
+        ],
+        [
+          "BTN_SOUND",
+          "Звук"
+        ],
+        [
+          "BTN_AUDIO",
+          "Діагностика"
+        ],
+        [
+          "BTN_SETTINGS",
+          "Налаштування"
+        ]
+      ]
+    },
+    {
+      "name": "DB",
+      "kind": "menu",
+      "title": "Camera databases",
+      "items": [
+        [
+          "twocol",
+          "DB_INFO",
+          "Активні"
+        ],
+        [
+          "checkbox",
+          "DB_AUTO",
+          "Автоматично: база країни, де машина"
+        ],
+        [
+          "button",
+          "DB_UPDATE",
+          "Перевірити оновлення зараз"
+        ],
+        [
+          "button",
+          "DB_STATUS",
+          "—"
+        ],
+        [
+          "button",
+          "DB_GROUPS",
+          "Україна"
+        ],
+        [
+          "checkbox",
+          "DB_LIST",
+          "—"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "lang",
+      "label": "Language",
+      "type": "choice",
+      "default": "en",
+      "options": [
+        [
+          "auto",
+          "Автоматично (мова країни)"
+        ],
+        [
+          "car",
+          "Як у BMW"
+        ],
+        [
+          "uk",
+          "Українська"
+        ],
+        [
+          "en",
+          "English"
+        ],
+        [
+          "de",
+          "Deutsch"
+        ],
+        [
+          "pl",
+          "Polski"
+        ],
+        [
+          "fr",
+          "Français"
+        ],
+        [
+          "it",
+          "Italiano"
+        ],
+        [
+          "es",
+          "Español"
+        ],
+        [
+          "cs",
+          "Čeština"
+        ]
+      ]
+    },
+    {
+      "key": "enabled",
+      "label": "Попередження про камери",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showWhen",
+      "label": "Коли показувати",
+      "type": "choice",
+      "default": "always",
+      "options": [
+        [
+          "always",
+          "Біля кожної камери"
+        ],
+        [
+          "over",
+          "Лише коли перевищую ліміт"
+        ]
+      ]
+    },
+    {
+      "key": "banned",
+      "label": "Країни, де попередження заборонені (DE, CH…)",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Вимкнено (за законом)"
+        ],
+        [
+          "on",
+          "Увімкнено: відповідальність на мені"
+        ]
+      ]
+    },
+    {
+      "key": "units",
+      "label": "Одиниці",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Як у країні камери"
+        ],
+        [
+          "kmh",
+          "км/год"
+        ],
+        [
+          "mph",
+          "миль/год"
+        ]
+      ]
+    },
+    {
+      "key": "sound",
+      "label": "Звук попередження",
+      "type": "choice",
+      "default": "overlay",
+      "options": [
+        [
+          "off",
+          "Вимкнено"
+        ],
+        [
+          "overlay",
+          "Поверх музики (як підказка навігації)"
+        ],
+        [
+          "interrupt",
+          "Перериває музику на мить"
+        ],
+        [
+          "media",
+          "Через медіаплеєр (музика стане на паузу)"
+        ]
+      ]
+    },
+    {
+      "key": "soundStyle",
+      "label": "Вид сигналу",
+      "type": "choice",
+      "default": "ding",
+      "options": [
+        [
+          "ding",
+          "Дзень: дві ноти вгору"
+        ],
+        [
+          "gong",
+          "Гонг: дві ноти вниз, як у BMW"
+        ],
+        [
+          "beep3",
+          "Три короткі біпи"
+        ],
+        [
+          "soft",
+          "М'який: одна тиха нота"
+        ],
+        [
+          "radar",
+          "Радар: два свисти вгору"
+        ]
+      ]
+    },
+    {
+      "key": "soundOver",
+      "label": "Тривожний сигнал при перевищенні",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "soundVol",
+      "label": "Гучність сигналу",
+      "type": "number",
+      "unit": "%",
+      "default": 70,
+      "markDefault": true,
+      "steps": [
+        30,
+        50,
+        70,
+        85,
+        100
+      ]
+    },
+    {
+      "key": "style",
+      "label": "Стиль попередження",
+      "type": "choice",
+      "default": "classic",
+      "options": [
+        [
+          "classic",
+          "Класичний"
+        ],
+        [
+          "bmw",
+          "BMW: кільце відліку"
+        ],
+        [
+          "minimal",
+          "Мінімальний"
+        ]
+      ]
+    },
+    {
+      "key": "showHud",
+      "label": "Показувати на HUD",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showCluster",
+      "label": "Показувати на приладці",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "inMap",
+      "label": "Всередині мапи Waze / Google, коли вона на приладці",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "mapPlace",
+      "label": "Місце в мапі",
+      "type": "choice",
+      "default": "center",
+      "options": [
+        [
+          "center",
+          "Вгорі по центру"
+        ],
+        [
+          "left",
+          "Вгорі ліворуч"
+        ],
+        [
+          "right",
+          "Вгорі праворуч"
+        ]
+      ]
+    },
+    {
+      "key": "clusterPlace",
+      "label": "Місце на приладці без мапи",
+      "type": "choice",
+      "default": "center",
+      "options": [
+        [
+          "center",
+          "Внизу по центру"
+        ],
+        [
+          "left",
+          "Внизу ліворуч"
+        ],
+        [
+          "right",
+          "Внизу праворуч"
+        ]
+      ]
+    },
+    {
+      "key": "lead",
+      "label": "Попереджати за",
+      "type": "number",
+      "unit": "с",
+      "default": 20,
+      "markDefault": true,
+      "steps": [
+        10,
+        15,
+        20,
+        25,
+        30,
+        40
+      ]
+    },
+    {
+      "key": "minWarn",
+      "label": "Не ближче ніж за",
+      "type": "number",
+      "unit": "м",
+      "default": 300,
+      "markDefault": true,
+      "steps": [
+        150,
+        200,
+        300,
+        400,
+        500,
+        700
+      ]
+    },
+    {
+      "key": "tolerance",
+      "label": "Жовта швидкість, якщо понад ліміт на",
+      "type": "number",
+      "unit": "км/год",
+      "default": 0,
+      "markDefault": true,
+      "steps": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "key": "size",
+      "label": "Розмір попередження",
+      "type": "number",
+      "unit": "%",
+      "default": 100,
+      "markDefault": true,
+      "steps": [
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    {
+      "key": "hudStyle",
+      "label": "Стиль на HUD",
+      "type": "choice",
+      "default": "same",
+      "options": [
+        [
+          "same",
+          "Як стиль попередження"
+        ],
+        [
+          "camera",
+          "Лише камера і відстань"
+        ]
+      ]
+    },
+    {
+      "key": "hudSpeed",
+      "label": "Швидкість авто на HUD",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "hudLimit",
+      "label": "Знак ліміту на HUD",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Ховати, коли авто показує той самий"
+        ],
+        [
+          "show",
+          "Завжди"
+        ],
+        [
+          "hide",
+          "Ніколи"
+        ]
+      ]
+    },
+    {
+      "key": "hudY",
+      "label": "Висота на HUD (+ вище, - нижче)",
+      "type": "number",
+      "unit": "px",
+      "default": 0,
+      "markDefault": true,
+      "steps": [
+        -150,
+        -120,
+        -90,
+        -60,
+        -30,
+        0,
+        30,
+        60,
+        90
+      ],
+      "labels": {
+        "30": "+30 px",
+        "60": "+60 px",
+        "90": "+90 px"
+      }
+    },
+    {
+      "key": "hudBright",
+      "label": "Яскравість на HUD",
+      "type": "number",
+      "unit": "%",
+      "default": 100,
+      "markDefault": true,
+      "steps": [
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    {
+      "key": "nightDim",
+      "label": "Вночі тьмяніше (за сонцем у місці, де машина)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "border",
+      "label": "Нагадування на в'їзді в країну",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "autoUpdate",
+      "label": "Оновлювати бази раз на два тижні",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "config": {
+    "socketPath": "/dev/shm/cluster-render/render.sock",
+    "packsUrl": "https://raw.githubusercontent.com/RomanZubriychuk/idrive7-speedcam/main/apps/speedcam/packs/",
+    "indexUrl": "https://github.com/RomanZubriychuk/idrive7-speedcam/releases/latest/download/index.json"
+  }
+}

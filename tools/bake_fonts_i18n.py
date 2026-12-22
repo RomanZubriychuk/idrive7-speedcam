@@ -32,7 +32,7 @@ STATIC = {'label': 'Ubuntu-Regular.ttf', 'bold': 'Ubuntu-Bold.ttf', 'light': 'Ub
 def pack_chars():
     """Letters used in the camera packs and data files (labels: region names of Europe)."""
     s = set()
-    for p in glob.glob(os.path.join(ROOT, 'apps', 'speedcam_ua', 'packs', '*.json')) + glob.glob(os.path.join(ROOT, 'data', '*', '*.json')):
+    for p in glob.glob(os.path.join(ROOT, 'apps', 'speedcam', 'packs', '*.json')) + glob.glob(os.path.join(ROOT, 'data', '*', '*.json')):
         for ch in open(p, encoding='utf-8').read():
             if ord(ch) > 0x7e and (ch.isalpha() or ch in EXTRA):
                 s.add(ch)

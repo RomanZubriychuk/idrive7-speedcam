@@ -16,7 +16,7 @@
        internet otherwise.
 
 Off the car (no catalog) step 1 finds nothing and the app is built without position sources.
-    python3 tools/store_build.py speedcam_ua            # as the Store calls it
+    python3 tools/store_build.py speedcam            # as the Store calls it
     python3 tools/store_build.py --scan [catalog.json]  # only print what step 1 finds
     python3 tools/store_build.py --scan-limits [catalog.json]  # only print what step 3 finds
     python3 tools/store_build.py --scan-guidance [catalog.json]  # only print what step 4 finds

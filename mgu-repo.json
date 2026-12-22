@@ -29,17 +29,5 @@
         "oap-sdk"
       ]
     }
-  },
-  "components": [
-    {
-      "id": "dex-drive-d",
-      "kind": "tool",
-      "path": "native/dex_drive/prebuilt"
-    },
-    {
-      "id": "hud-turn-d",
-      "kind": "tool",
-      "path": "native/hud_turn/prebuilt"
-    }
-  ]
+  }
 }

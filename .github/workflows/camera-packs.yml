@@ -1,7 +1,7 @@
 # Every two weeks: rebuilds the camera packs (Ukraine from the Patrol Police, Europe and the USA from OpenStreetMap),
-# commits them to apps/speedcam_ua/packs/, publishes the index as a release asset (its download count ~ cars using
-# the app) and writes docs/speedcam_ua/STATS.md. The app in the car downloads the packs that changed, every two weeks
-# (apps/speedcam_ua/updater.js), so no new app version is needed for new cameras.
+# commits them to apps/speedcam/packs/, publishes the index as a release asset (its download count ~ cars using
+# the app) and writes docs/speedcam/STATS.md. The app in the car downloads the packs that changed, every two weeks
+# (apps/speedcam/updater.js), so no new app version is needed for new cameras.
 # Free for a public repository; a few minutes a month of the free allowance for a private one.
 name: camera packs
 
@@ -35,23 +35,23 @@ jobs:
           python-version: '3.12'
       - name: Ukraine (the police list; kept as it is when the site does not answer)
         continue-on-error: true
-        run: python3 -u tools/speedcam_ua/import_cameras.py --fetch && python3 tools/speedcam_ua/gen_app_data.py
+        run: python3 -u tools/speedcam/import_cameras.py --fetch && python3 tools/speedcam/gen_app_data.py
       - name: Packs
-        run: python3 -u tools/speedcam_ua/build_packs.py --minutes 90 --fresh-days 10 ${{ inputs.accept_fewer && '--accept-fewer' || '' }}
+        run: python3 -u tools/speedcam/build_packs.py --minutes 90 --fresh-days 10 ${{ inputs.accept_fewer && '--accept-fewer' || '' }}
       - name: Tests
-        run: python3 test/speedcam_ua/packs_test.py && python3 test/speedcam_ua/stats_test.py
+        run: python3 test/speedcam/packs_test.py && python3 test/speedcam/stats_test.py
       - name: Commit
         id: commit
         run: |
           git config user.name "camera-packs bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/speedcam_ua/packs data/speedcam_ua
+          git add apps/speedcam/packs data/speedcam
           if git diff --cached --quiet; then echo "nothing changed"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "camera packs $(date -u +%Y-%m-%d)"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       # The index as a release asset: cars read it from releases/latest, and GitHub counts its downloads, which is
-      # how we know roughly how many cars use the app (tools/speedcam_ua/release_stats.py). A new release when the
+      # how we know roughly how many cars use the app (tools/speedcam/release_stats.py). A new release when the
       # packs changed, or the first run of a month; main only. It names its commit: the car takes the packs from there,
       # so the index and the packs always match.
       - name: Release
@@ -63,18 +63,18 @@ jobs:
           if [ "${{ steps.commit.outputs.changed }}" = "true" ] || ! gh release list --limit 100 --json tagName -q '.[].tagName' | grep -q "^packs-$MONTH"; then
             TAG="packs-$(date -u +%Y-%m-%d)"
             if gh release view "$TAG" >/dev/null 2>&1; then TAG="$TAG-$(date -u +%H%M)"; fi
-            python3 tools/speedcam_ua/release_index.py "$(git rev-parse HEAD)" "$RUNNER_TEMP/index.json"
+            python3 tools/speedcam/release_index.py "$(git rev-parse HEAD)" "$RUNNER_TEMP/index.json"
             gh release create "$TAG" "$RUNNER_TEMP/index.json" --target "$(git rev-parse HEAD)" --latest \
               --title "Camera packs $(date -u +%Y-%m-%d)" \
-              --notes "The camera databases of SpeedCam: $(python3 -c "import json;i=json.load(open('apps/speedcam_ua/packs/index.json'));print(len(i['packs']),'packs,',sum(p['count'] or 0 for p in i['packs'].values()),'cameras')"). Cars read index.json from here; its download count is the rough number of cars using the app (docs/speedcam_ua/STATS.md). Data: police of Ukraine; (c) OpenStreetMap contributors, ODbL."
+              --notes "The camera databases of SpeedCam: $(python3 -c "import json;i=json.load(open('apps/speedcam/packs/index.json'));print(len(i['packs']),'packs,',sum(p['count'] or 0 for p in i['packs'].values()),'cameras')"). Cars read index.json from here; its download count is the rough number of cars using the app (docs/speedcam/STATS.md). Data: police of Ukraine; (c) OpenStreetMap contributors, ODbL."
           fi
       - name: Stats
         if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 tools/speedcam_ua/release_stats.py
-          git add docs/speedcam_ua/STATS.md docs/speedcam_ua/stats.json
+          python3 tools/speedcam/release_stats.py
+          git add docs/speedcam/STATS.md docs/speedcam/stats.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "stats $(date -u +%Y-%m-%d)"
           git push
