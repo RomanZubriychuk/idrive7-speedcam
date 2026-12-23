@@ -101,7 +101,7 @@ by playing. A real camera always comes first.
 | Warning size | 100 % | 60–100 %, every screen |
 | HUD style | same as the warning style | "Camera and distance only": the projection shows just a blinking camera in a red ring and the distance (amber / red over the limit), no speed and no sign ([how it looks](img/hud_camera.png)); the cluster and the map keep the "Warning style" |
 | Car speed on the HUD | on | off: our HUD warning keeps only the sign, the camera, the distance and the bar; BMW's panel beside it shows the speed anyway |
-| Limit sign on the HUD | hide when the car shows the same | our sign leaves the HUD while the car (its sign recognition / the map's limit) shows the same limit; or "always", "never". See "The limit the car shows" |
+| Limit sign on the HUD | hide when the car shows the same | our sign leaves the HUD while the car (its sign recognition / the map's limit) shows the same limit; or "always", "never". If your car reads the signs but does not show them, choose "always". See "The limit the car shows" |
 | Height on the HUD | 0 px | −150 to +90 px: moves the warning up (+) or down (−) to the level of BMW's panel |
 | HUD brightness | 100 % | 40–100 %, HUD only |
 | Dimmer at night | on | after sunset the HUD at 60 %, the cluster and the map at 80 % |

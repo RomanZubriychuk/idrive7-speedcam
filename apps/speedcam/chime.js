@@ -92,6 +92,9 @@ const arr = (r) => { if (Array.isArray(r)) return r; if (r && typeof r === 'obje
 const okReply = (r) => !!r && (r.amError === 'E_OK' || r.amError === 'E_ALREADY_EXISTS' || r.amError === 0);
 const short = (x) => { const s = JSON.stringify(x); return s && s.length > 70 ? s.slice(0, 69) + '…' : String(s); };
 
+// the audio manager's state of an open connection: this car's proxy gives the name, others the number
+const isConnected = (state) => state === 2 || state === 'CS_CONNECTED';
+
 class Chime {
     /** opts: { dataDir, tmpDir, scale (waits, for the tests) } */
     constructor(signals, log, opts) {
@@ -176,12 +179,12 @@ class Chime {
             conn = r.amError === 'E_ALREADY_EXISTS' ? null : r.mainConnectionID;
             if (conn !== null && conn !== undefined) this._remember(conn);
             let state = null;
-            for (let k = 0; k < 8 && state !== 2; k++) {
+            for (let k = 0; k < 8 && !isConnected(state); k++) {
                 await this._w(200);
                 const c = arr(await this._call(am, 'getListMainConnections')).find((x) => x && x.sourceID === sourceID && x.sinkID === SINK);
                 state = c ? c.connectionState : null;
             }
-            step('connect ' + sourceID + '>' + SINK + ': ' + (state === 2 ? 'connected' : 'state ' + state));
+            step('connect ' + sourceID + '>' + SINK + ': ' + (isConnected(state) ? 'connected' : 'state ' + state));
             if (!this.mp[R.inst]) this.mp[R.inst] = await this._proxy(MP, R.inst, 5000);
             const p = await this._call(this.mp[R.inst], 'playFile', { path: file, languageCode: 0 });
             step('playFile: ' + short(p));

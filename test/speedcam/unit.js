@@ -315,6 +315,16 @@ ok(pst.misses === 2 && pst.zero === 1 && /= 0, 0/.test(pst.shape), 'position: mi
 psrc._value(psrc.cands[0], { pos: { x: 1, y: 2 } });
 ok(psrc.status()[0].shape === 'pos.x:number pos.y:number', 'position: the shape is keys only, never values');
 
+const srcLog = [];
+const two = new P.PositionSource(null, { info: (m) => { if (/^position source/.test(m)) srcLog.push(m.split('.').pop()); }, warn: () => {} },
+    ['matched', 'raw'].map((name) => ({ iface: 'a.b.Positioning', inst: '1', name, kind: 'field' })));
+const [matched, raw] = two.cands, here = { latitude: 53, longitude: -1.5 };
+two._value(matched, here); two._value(matched, here); two._value(raw, here);
+matched.last.t -= 5000; two.fix();
+ok(two.best === raw && srcLog.join() === 'matched', 'position: a silent source gives way at once, the log waits');
+two._value(matched, here); matched.last.t -= 5000; two.fix(); two.bestT -= 31000; two.fix();
+ok(two.best === raw && srcLog.join() === 'matched,raw', 'position: a change of source that held is logged once');
+
 // the car's own limit (car_limit.js)
 const { CarLimit, findLimit } = require(path.join(A, 'car_limit'));
 ok(findLimit(50).v === 50 && findLimit(0) === null && findLimit(255) === null && findLimit(53) === null, 'car limit: a plain number');
@@ -472,7 +482,7 @@ function fakeBus(o) {
             if (m === 'getListMainConnections') return Promise.resolve({ listMainConnections: conns });
             if (m === 'connect') {
                 if (o.refuse) return Promise.resolve({ amError: 'E_NOT_POSSIBLE' });
-                conns = conns.filter((c) => c.sinkID !== a.sinkID).concat([{ mainConnectionID: 77, sourceID: a.sourceID, sinkID: a.sinkID, connectionState: 2 }]);
+                conns = conns.filter((c) => c.sinkID !== a.sinkID).concat([{ mainConnectionID: 77, sourceID: a.sourceID, sinkID: a.sinkID, connectionState: o.state || 'CS_CONNECTED' }]);
                 return Promise.resolve({ amError: 'E_OK', mainConnectionID: 77 });
             }
             if (m === 'disconnect') { conns = conns.filter((c) => c.mainConnectionID !== a.mainConnectionID); return Promise.resolve({ amError: 'E_OK' }); }
@@ -483,6 +493,7 @@ function fakeBus(o) {
 const tmpD = fs.mkdtempSync(path.join(os.tmpdir(), 'chime-'));
 const chimeRuns = [
     ['overlay', {}, (c, l) => c.join() === 'getListMainSources,getListMainConnections,connect 1048>1024,getListMainConnections,playFile OapGenericOverlay,disconnect 77' && l.ok],
+    ['overlay', { state: 2 }, (c, l) => c.filter((x) => x === 'getListMainConnections').length === 2 && /: connected$/.test(l.steps[0]) && l.ok],
     ['media', { prev: [{ mainConnectionID: 5, sourceID: 1, sinkID: 1024, connectionState: 2 }] },
         (c, l) => /connect 1046>1024,.*playFile OapGenericMedia,disconnect 77,connect 1>1024$/.test(c.join()) && l.ok],
     ['overlay', { refuse: true }, (c, l) => !/playFile|disconnect/.test(c.join()) && !l.ok && /refused/.test(l.steps[0])],

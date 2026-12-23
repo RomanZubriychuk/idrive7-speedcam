@@ -18,6 +18,7 @@ const EventEmitter = require('events');
 const { distance } = require('./geo');
 
 const STALE_MS = 3000;
+const HELD_MS = 30000;          // a change of source goes to the log once it has held this long (at a standstill they take turns)
 // Ukraine with a margin: a unit that puts the car here is the right one
 const UA = { lat0: 43.5, lat1: 53.5, lon0: 21.5, lon1: 41.5 };
 const SCALES = [
@@ -122,6 +123,8 @@ class PositionSource extends EventEmitter {
         this.cands = (candidates || []).map((c) => Object.assign({ count: 0, misses: 0, zero: 0, last: null, scale: null, error: null, shapeLogged: false,
             available: false, shape: '' }, c));
         this.best = null;
+        this.bestT = 0;
+        this.logged = null;
     }
 
     start() {
@@ -187,8 +190,12 @@ class PositionSource extends EventEmitter {
         fresh.sort((a, b) => (b.scale && b.scale.ua ? 1 : 0) - (a.scale && a.scale.ua ? 1 : 0) || b.count - a.count);
         const next = fresh[0] || null;
         if (next !== this.best) {
-            if (next) this.log.info('position source: ' + next.iface + '.' + next.name);
             this.best = next;
+            this.bestT = now;
+        }
+        if (next && next !== this.logged && (!this.logged || now - this.bestT >= HELD_MS)) {
+            this.logged = next;
+            this.log.info('position source: ' + next.iface + '.' + next.name);
         }
     }
 

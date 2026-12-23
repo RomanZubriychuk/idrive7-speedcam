@@ -106,7 +106,7 @@ async function main() {
         onAvailable: async (p, fn) => { fn(true); },
         call: async (p, m, a) => {
             busCalls.push(m + (m === 'playFile' ? ' ' + p.inst + ' ' + a.path : a && a.sourceID !== undefined ? ' ' + a.sourceID + '>' + a.sinkID : ''));
-            if (m === 'connect') { busConns = [{ mainConnectionID: 9, sourceID: a.sourceID, sinkID: a.sinkID, connectionState: 2 }]; return { amError: 'E_OK', mainConnectionID: 9 }; }
+            if (m === 'connect') { busConns = [{ mainConnectionID: 9, sourceID: a.sourceID, sinkID: a.sinkID, connectionState: 'CS_CONNECTED' }]; return { amError: 'E_OK', mainConnectionID: 9 }; }
             if (m === 'getListMainConnections') return { listMainConnections: busConns };
             if (m === 'disconnect') { busConns = []; return { amError: 'E_OK' }; }
             if (m === 'playFile') return {};

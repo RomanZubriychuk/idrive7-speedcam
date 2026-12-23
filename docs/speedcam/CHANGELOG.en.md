@@ -3,6 +3,11 @@
 A short note on every version. The app's page in the MGU Store shows the same for the current version.
 [Українська](CHANGELOG.md)
 
+## 0.9.7 (2026-12-23)
+- The warning sound comes about 1.5 seconds sooner: the app did not recognise the car's answer that the sound was
+  connected and waited to the end every time.
+- The log is no longer filled with changes of the position source: a change is written once it has held for 30 seconds.
+
 ## 0.9.6 (2026-12-22)
 - SpeedCam has a repository of its own, `RomanZubriychuk/idrive7-speedcam`, and a new id in the car (`speedcam`): remove
   the old one, then install it from the new source.
