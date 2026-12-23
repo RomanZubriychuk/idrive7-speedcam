@@ -69,6 +69,8 @@ class Packs {
         if (this.remote && this.remote.packs) {
             Object.keys(this.remote.packs).forEach((k) => { if (!all[k]) all[k] = Object.assign({ code: k, src: 'remote' }, this.remote.packs[k]); });
         }
+        // the index files keep Ukraine (the police's list) in a group of its own; the app lists it with Europe
+        Object.keys(all).forEach((k) => { if (all[k].group === 'ua') all[k].group = 'eu'; });
         this.index = all;
         this.cache.clear();
         this.bundledDate = b.checked || null;
@@ -80,7 +82,7 @@ class Packs {
     }
 
     list() {
-        const order = { ua: 0, eu: 1, us: 2 };
+        const order = { eu: 0, us: 1 };
         return Object.keys(this.index).map((k) => this.index[k])
             .sort((a, c) => (order[a.group] - order[c.group]) || (a.group === 'eu' ? String(a.en).localeCompare(String(c.en)) : a.code < c.code ? -1 : 1));
     }

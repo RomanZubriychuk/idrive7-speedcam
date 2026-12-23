@@ -113,7 +113,6 @@ const T = {
     db_checking: ['Перевіряю…', 'Checking…', 'Prüfe…', 'Sprawdzam…', 'Vérification…', 'Controllo…', 'Comprobando…', 'Kontroluji…'],
     db_result: ['Оновлено баз: {n}', 'Databases updated: {n}', 'Aktualisiert: {n}', 'Zaktualizowano: {n}', 'Mises à jour : {n}', 'Aggiornati: {n}', 'Actualizadas: {n}', 'Aktualizováno: {n}'],
     db_offline: ['Не оновлено: {e}', 'Not updated: {e}', 'Nicht aktualisiert: {e}', 'Nie zaktualizowano: {e}', 'Pas de mise à jour : {e}', 'Non aggiornato: {e}', 'Sin actualizar: {e}', 'Neaktualizováno: {e}'],
-    group_ua: ['Україна', 'Ukraine', 'Ukraine', 'Ukraina', 'Ukraine', 'Ucraina', 'Ucrania', 'Ukrajina'],
     group_eu: ['Європа', 'Europe', 'Europa', 'Europa', 'Europe', 'Europa', 'Europa', 'Evropa'],
     group_us: ['США (штати)', 'USA (states)', 'USA (Bundesstaaten)', 'USA (stany)', 'États-Unis (États)', 'USA (stati)', 'EE. UU. (estados)', 'USA (státy)'],
     db_back: ['◂ Назад', '◂ Back', '◂ Zurück', '◂ Wstecz', '◂ Retour', '◂ Indietro', '◂ Atrás', '◂ Zpět'],

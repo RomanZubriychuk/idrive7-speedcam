@@ -44,7 +44,7 @@ const LOOKS = ['style', 'units', 'showHud', 'showCluster', 'inMap', 'mapPlace', 
 const SOUNDS = ['sound', 'soundStyle', 'soundVol', 'soundOver'];
 const PREVIEW_FROM = 2000, PREVIEW_TO = 8000;
 const AWAKE_MS = 10 * 60 * 1000;
-const GROUPS = ['eu', 'ua', 'us'];
+const GROUPS = ['eu', 'us'];
 
 /** A made-up camera run for the test button: 800 m to 0 in 8 s, then an average speed section for 6 s (not where only zones may be told). */
 function testAlert(test, speed, tr) {
@@ -336,7 +336,7 @@ function dbScreen(ctx, core) {
         ui.rows('DB_GROUPS', GROUPS.length);
         GROUPS.forEach((g, i) => {
             const inG = all.filter((m) => m.group === g), on = inG.filter((m) => packs.chosen(m.code)).length;
-            ui.text('DB_GROUPS', (g === group ? '▸ ' : '') + tr('group_' + g) + ' · ' + tr('db_none_sel', { k: on, n: inG.length }), i);
+            ui.text('DB_GROUPS', (g === group ? '> ' : '') + tr('group_' + g) + ' · ' + tr('db_none_sel', { k: on, n: inG.length }), i);
         });
         const inGroup = all.filter((m) => m.group === group).sort((a, b) => packName(a, tr).localeCompare(packName(b, tr)));
         rows = (inGroup.length > 1 ? [{ all: true }] : []).concat(inGroup.map((m) => ({ code: m.code })));

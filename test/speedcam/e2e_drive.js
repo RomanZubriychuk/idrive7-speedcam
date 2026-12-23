@@ -451,6 +451,8 @@ async function main() {
     hu.handlers.DB_GROUPS({ row: 0 });
     await sleep(100);
     const euRows = uiRows.DB_LIST;
+    const listed = Array.from({ length: euRows }, (x, i) => uiText['DB_LIST#' + i] || '');
+    check(uiRows.DB_GROUPS === 2 && /^> Європа/.test(uiText['DB_GROUPS#0']) && listed.some((s) => /^Україна/.test(s)), 'databases: two groups, Ukraine among Europe\'s');
     let deRow = -1;
     for (let i = 0; i < euRows; i++) if (/^Німеччина/.test(uiText['DB_LIST#' + i] || '')) deRow = i;
     check(euRows >= 3 && deRow > 0 && /заборонено/.test(uiText['DB_LIST#' + deRow]), 'databases: Europe lists its packs, Germany marked "not allowed" (' + uiText['DB_LIST#' + deRow] + ')');

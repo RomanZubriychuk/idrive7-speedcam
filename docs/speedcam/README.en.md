@@ -71,7 +71,7 @@ An iDrive list screen ("Databases" button):
   comes in by itself. Cross a border and the neighbour's pack is in use within a minute.
 - **Check for updates now** — without waiting for the two weeks. The line below says when it was checked, the next date
   and an error if there was one.
-- **Groups:** Europe · Ukraine · USA (states). Pick one; its packs are listed below with check boxes: name, number of
+- **Groups:** Europe (with Ukraine) · USA (states). Pick one; its packs are listed below with check boxes: name, number of
   cameras, "not allowed" or "zones only". "All" ticks or unticks the whole group.
 - A tick = always in use, even when the car is elsewhere (e.g. Poland before a trip). A pack not in the car yet is
   downloaded right away.

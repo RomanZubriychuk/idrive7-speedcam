@@ -3,6 +3,10 @@
 A short note on every version. The app's page in the MGU Store shows the same for the current version.
 [Українська](CHANGELOG.md)
 
+## 0.9.8 (2026-12-23)
+- Ukraine is in Europe's list now, not a group of its own.
+- Databases screen: ">" marks the chosen group instead of a symbol the car's font lacks (it showed a question mark in a diamond).
+
 ## 0.9.7 (2026-12-23)
 - The warning sound comes about 1.5 seconds sooner: the app did not recognise the car's answer that the sound was
   connected and waited to the end every time.
